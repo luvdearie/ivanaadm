@@ -26,7 +26,6 @@ button{cursor:pointer;border:0;background:0 0}
 .serif{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700}
 .wrap{max-width:860px;margin:0 auto;padding:0 16px}
 
-/* Topbar */
 header.topbar{
   position:sticky;top:0;z-index:30;background:rgba(255,248,231,.95);
   backdrop-filter:blur(10px);border-bottom:1.5px solid var(--line);
@@ -41,7 +40,6 @@ header.topbar{
 .dot.ok{background:#5E8C4A}
 .dot.err{background:#c0502e}
 
-/* Login Screen */
 .login-card{
   max-width:400px;margin:60px auto;background:var(--card);
   border:1.5px solid var(--line);border-radius:24px;padding:26px 22px;
@@ -49,7 +47,6 @@ header.topbar{
 }
 .login-card h2{margin:6px 0 4px;font-size:22px}
 
-/* Navigation Tabs */
 .tabs{
   display:flex;gap:6px;overflow-x:auto;padding:14px 0 8px;
   scrollbar-width:none;position:sticky;top:60px;z-index:20;background:var(--bg)
@@ -62,7 +59,6 @@ header.topbar{
 .tab:hover{background:var(--blush)}
 .tab.on{background:var(--ac);color:var(--onac);box-shadow:0 3px 0 var(--rose)}
 
-/* Cards & Forms */
 .panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
 .panel-title{font-size:17px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .item-box{
@@ -78,7 +74,6 @@ label.f .inp,label.f select,label.f textarea{margin-top:4px;color:var(--ink);fon
 .inp:focus{border-color:var(--ac);box-shadow:0 0 0 2px var(--rose)}
 textarea.inp{min-height:74px;resize:vertical}
 
-/* Buttons */
 .btn{
   padding:10px 18px;border-radius:99px;background:var(--ac);color:var(--onac);
   font-weight:600;font-size:13.5px;border:1px solid var(--line);
@@ -98,7 +93,6 @@ textarea.inp{min-height:74px;resize:vertical}
   background:#fde8e4;color:#9e3b24;font-size:12px;font-weight:600
 }
 
-/* Switches & Pills */
 .chk-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;cursor:pointer;background:var(--card);padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
 .chk input{accent-color:var(--ac);width:16px;height:16px}
@@ -106,7 +100,6 @@ textarea.inp{min-height:74px;resize:vertical}
 .pill-kind.game{background:var(--chif)}
 .pill-kind.web{background:var(--lav)}
 
-/* Floating Save Bar */
 .save-bar{
   position:fixed;left:16px;right:16px;bottom:16px;z-index:40;
   max-width:680px;margin:auto;padding:12px 18px;border-radius:99px;
@@ -143,7 +136,6 @@ textarea.inp{min-height:74px;resize:vertical}
 </header>
 
 <main class="wrap" id="mainArea">
-  <!-- Login Box -->
   <div class="login-card" id="loginBox">
     <div style="font-size:38px">🔐</div>
     <h2>เข้าสู่ระบบหลังร้าน</h2>
@@ -153,7 +145,6 @@ textarea.inp{min-height:74px;resize:vertical}
     <p id="loginErr" style="color:#c0502e;font-size:12.5px;margin:10px 0 0;min-height:18px"></p>
   </div>
 
-  <!-- Admin Dashboard -->
   <div id="adminDash" style="display:none">
     <div class="tabs" id="adminTabs">
       <button class="tab on" data-tab="orders">📦 จัดการคิวออเดอร์</button>
@@ -181,9 +172,8 @@ textarea.inp{min-height:74px;resize:vertical}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-// Firebase Config ตัวเดียวกับหน้าร้าน
 const firebaseConfig = {
   apiKey: "AIzaSyCm6ZzG_sjOngKeAP9RfOIu0KHMKY0ld58",
   authDomain: "luvdiana-e6dd6.firebaseapp.com",
@@ -198,7 +188,6 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const shopDocRef = doc(db, "shop", "data");
 
-// ข้อมูลตั้งต้นกรณี Firebase ยังว่างเปล่า
 const DEFAULT_DATA = {
   name: "Variara",
   tag: "ร้านไอเทม Hay Day ส่งตรงถึงฟาร์ม • เช็กคิวออเดอร์ • บริการออกแบบเว็บไซต์",
@@ -259,7 +248,6 @@ function normalizeData(d) {
   const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_DATA)), d || {});
   merged.boxes = merged.boxes || [];
   while (merged.boxes.length < 4) merged.boxes.push({ t: "", d: "", img: "", show: true });
-  // ตัดหมวดเกมและดูดวงออกจากรายการหมวดหมู่ถาวร
   merged.cats = (merged.cats || DEFAULT_DATA.cats).filter(c => c.k !== "tarot" && c.k !== "game");
   merged.orders = merged.orders || [];
   merged.hay = merged.hay || { intro: "", items: [] };
@@ -276,7 +264,6 @@ function normalizeData(d) {
   return merged;
 }
 
-// ฟังข้อมูลเรียลไทม์จาก Firebase (เช่น เวลามีลูกค้ากดสั่งซื้อใหม่จากหน้าร้าน)
 onSnapshot(shopDocRef, (snap) => {
   el("syncDot").className = "dot ok";
   el("syncTxt").textContent = "เชื่อมต่อ Firebase สำเร็จ";
@@ -288,7 +275,6 @@ onSnapshot(shopDocRef, (snap) => {
         store = remote;
         if (isLoggedIn) renderTab();
       } else {
-        // ถ้าแอดมินกำลังแก้ไขค้างไว้ ให้ผสานเฉพาะออเดอร์ใหม่จากลูกค้าเข้ามาไม่ให้หาย
         const existingCodes = new Set(store.orders.map(o => o.code));
         let added = 0;
         remote.orders.forEach(o => {
@@ -312,13 +298,11 @@ onSnapshot(shopDocRef, (snap) => {
   console.error(err);
 });
 
-// บันทึกข้อมูลทั้งหมดขึ้น Firebase Firestore
 async function saveToFirebase() {
   const btn = el("btnSaveAll");
   btn.disabled = true;
   btn.textContent = "⏳ กำลังบันทึก...";
   try {
-    // ตัดหมวด tarot/game ออกก่อนบันทึกเสมอ
     store.cats = store.cats.filter(c => c.k !== "tarot" && c.k !== "game");
     await setDoc(shopDocRef, {
       json: JSON.stringify(store),
@@ -340,7 +324,6 @@ async function saveToFirebase() {
 
 el("btnSaveAll").onclick = saveToFirebase;
 
-// ระบบเข้าสู่ระบบหลังร้าน
 function getAdminPass() {
   return localStorage.getItem("variaraAdminPass") || "variara1234";
 }
@@ -377,7 +360,6 @@ el("btnLogout").onclick = () => {
   updateAuthUI();
 };
 
-// สลับแท็บจัดการ
 el("adminTabs").addEventListener("click", (e) => {
   const btn = e.target.closest("[data-tab]");
   if (!btn) return;
@@ -386,7 +368,6 @@ el("adminTabs").addEventListener("click", (e) => {
   renderTab();
 });
 
-// แสดงเนื้อหาแต่ละแท็บ
 function renderTab() {
   const container = el("tabContent");
   if (currentTab === "orders") renderOrdersTab(container);
@@ -398,7 +379,6 @@ function renderTab() {
   else if (currentTab === "settings") renderSettingsTab(container);
 }
 
-// 1. แท็บจัดการคิวออเดอร์
 function renderOrdersTab(container) {
   const filtered = store.orders.map((o, idx) => ({ o, idx })).filter(({ o }) => {
     const kind = o.kind === "web" || /^WB/i.test(o.code || "") ? "web" : "game";
@@ -536,7 +516,6 @@ function renderOrdersTab(container) {
   });
 }
 
-// 2. แท็บจัดการสินค้า Hay Day
 function renderHayTab(container) {
   container.innerHTML = `
     <div class="panel">
@@ -620,7 +599,6 @@ function renderHayTab(container) {
   });
 }
 
-// 3. แท็บจัดการบริการออกแบบเว็บ
 function renderWebTab(container) {
   container.innerHTML = `
     <div class="panel">
@@ -686,7 +664,6 @@ function renderWebTab(container) {
   });
 }
 
-// 4. แท็บข้อมูลทั่วไป & กล่องจุดเด่น & หมวดหมู่
 function renderGeneralTab(container) {
   container.innerHTML = `
     <div class="panel">
@@ -791,7 +768,6 @@ function renderGeneralTab(container) {
   el("ordWebS").oninput = e => { store.ord.web.s = e.target.value; markDirty(); };
 }
 
-// 5. แท็บจัดการช่องทางชำระเงิน
 function renderPayTab(container) {
   container.innerHTML = `
     <div class="panel">
@@ -855,7 +831,6 @@ function renderPayTab(container) {
   });
 }
 
-// 6. แท็บจัดการรีวิว & เครดิต
 function renderRevTab(container) {
   container.innerHTML = `
     <div class="panel">
@@ -892,7 +867,7 @@ function renderRevTab(container) {
 
     <div class="panel">
       <div class="panel-title">
-        <span>💌 เครดิตร้าน & แชทลูกค้า</span>
+        <span>💌 เครดิตร้าน & คอมเมนต์ลูกค้า (${store.credit.chats.length} รายการ)</span>
         <button class="btn sm sage" id="addChat">+ เพิ่มข้อความเครดิต</button>
       </div>
       <label class="f" style="margin-bottom:12px">ข้อความหัวข้อหน้าเครดิต
@@ -901,14 +876,14 @@ function renderRevTab(container) {
       ${store.credit.chats.map((c, idx) => `
         <div class="item-box" data-cidx="${idx}">
           <div class="row" style="margin-bottom:6px">
-            <strong>ข้อความ #${idx + 1}</strong>
+            <strong>ข้อความ #${idx + 1} ${c.ts ? `<span class="sub">(${esc(c.ts)})</span>` : ""}</strong>
             <button class="danger" data-delchat="${idx}">ลบ</button>
           </div>
           <div class="grid2">
             <label class="f">ชื่อผู้ส่ง
               <input class="inp" data-cfield="n" value="${esc(c.n || "")}">
             </label>
-            <label class="f">ข้อความ
+            <label class="f">ข้อความคอมเมนต์
               <input class="inp" data-cfield="t" value="${esc(c.t || "")}">
             </label>
           </div>
@@ -954,7 +929,6 @@ function renderRevTab(container) {
   });
 }
 
-// 7. แท็บตั้งค่ารหัสผ่านหลังร้าน
 function renderSettingsTab(container) {
   container.innerHTML = `
     <div class="panel">
@@ -980,7 +954,6 @@ function renderSettingsTab(container) {
   };
 }
 
-// เริ่มต้นแสดงผล
 updateAuthUI();
 </script>
 </body>
